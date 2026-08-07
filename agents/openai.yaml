@@ -1,0 +1,4 @@
+interface:
+  display_name: "Photo Retouch Pro"
+  short_description: "Creates controlled local photo retouch plans"
+  default_prompt: "Use $photo-retouch-pro to diagnose this photo and produce a controlled local retouching plan."
