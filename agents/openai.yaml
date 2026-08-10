@@ -1,4 +1,4 @@
 interface:
   display_name: "Photo Retouch Pro"
-  short_description: "Creates controlled local photo retouch plans"
-  default_prompt: "Use $photo-retouch-pro to diagnose this photo and produce a controlled local retouching plan."
+  short_description: "Creates feature-aware, visibly strong photo edits"
+  default_prompt: "Use $photo-retouch-pro to create a visibly strong professional edit, emphasizing the subject's defining traits while preserving identity and scene facts."

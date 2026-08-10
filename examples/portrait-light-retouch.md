@@ -1,25 +1,26 @@
-# Portrait Light Retouch Example
+# Portrait Visible-Polish Example
 
-## 案例基础信息
+## User Request
 
-原图类型：室内日常自拍
+```text
+$photo-retouch-pro 处理一下这张旅行人像，要明显更好看，但别改脸和景区文字
+```
 
-画面诊断：额头和鼻翼有轻微油光，脸颊有零散痘印，整体肤色略偏黄暗沉。
+## Decision
 
-选定模式：`portrait-light-retouch`
+- Mode: `travel-portrait`
+- Intensity: `visible-polish`
+- Aesthetic intent: warm, clean travel portrait with the person as the first visual anchor.
 
-锁定区域：眉眼、眼神、嘴唇形态、脸型轮廓、发型、服装、后方墙面装饰。
+## Key Operations
 
-## 分区操作
-
-| 区域 | 操作 | 强度 | 保留约束 |
+| Area | Operation | Expected result | Preserve |
 | --- | --- | --- | --- |
-| 额头、鼻翼 | 吸除油光并恢复柔和高光 | 20% | 保留自然皮肤反光 |
-| 脸颊 | 局部淡化痘印和泛红 | 25% | 保留毛孔和真实肤质 |
-| 全脸肤色 | 轻微统一色温和明度 | 15% | 不改变肤色身份和五官 |
+| Face and body | Correct green cast, lift local exposure, recover skin color | Person reads first | Identity, expression, pose |
+| White clothing | Recover highlights and fabric folds | Cleaner material detail | Clothing design |
+| Background foliage | Reduce green competition and microcontrast | More subject separation | Trees and weather facts |
+| Architecture and signs | Balance tone without generative redraw | Context remains legible | Text and structure |
 
-## Prompt
+## Acceptance
 
-中文：局部优化脸部肤质，清除零散痘印与多余油光，轻微均匀肤色，保留原生皮肤肌理、脸型轮廓、眉眼神态和嘴唇形态，构图与背景完全不变。
-
-英文：Localized facial skin refinement, remove scattered acne marks and excess shine, subtly even the skin tone, preserve natural skin texture, face contour, eye expression, lip shape, original composition, and background.
+At 25-33% zoom, the person must become easier to notice, skin and clothing must look cleaner, and the background must remain believable. Reject any result with changed facial detail, warped text, cutout halos, or globally radioactive color.

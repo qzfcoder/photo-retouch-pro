@@ -1,124 +1,103 @@
 # photo-retouch-pro
 
-A Codex Skill for professional photo retouching direction, producing controlled local-edit plans and AI retouch prompts while preserving identity, composition, and natural texture.
+`photo-retouch-pro` is a Codex Skill for professional photo diagnosis and actual raster retouching. It aims for a visible, finished-image improvement while preserving identity, body structure, readable text, products, ingredients, architecture, and other scene facts.
 
-`photo-retouch-pro` 是一个专业照片精修导演 Skill。它不会默认进行夸张 AI 重绘，而是先诊断照片问题，再输出克制、可控、适合局部修图的执行方案和提示词。
+The Skill no longer treats “preserve the original” as “keep the result nearly unchanged.” It builds improvement through subject hierarchy, controlled light, coherent color, material-specific texture, and background distraction control.
 
-## 适用场景
+## What It Supports
 
-- 人像自拍：祛痘、控油、轻微黑眼圈、肤色不均、保持五官和脸型不变。
-- 商业写真：肤质细化、光影统一、背景轻微清理、整体质感提升。
-- 健身照片：校正肤色偏色、增强肌肉原生光影、保留身体比例和姿势。
-- 风光照片：通透度提升、白平衡校正、杂物清除、层次优化。
-- 食物静物：提升食材质感、校正餐桌偏色、增强色彩层次、保留真实摆盘。
-- 基础修复：水印、污渍、灰尘、路人、轻微模糊、倾斜校正。
+- Portraits and travel portraits: skin-color correction, facial light, clothing detail, subject separation, and background control.
+- Food and still life: appetite appeal, ingredient separation, realistic gloss, texture, cleanup, and commercial emphasis.
+- Landscapes and architecture: atmosphere, depth, white balance, material clarity, and distraction cleanup.
+- ID photos: strict identity-safe exposure, skin, and background cleanup.
+- Basic repair: dust, scratches, stains, passersby, wires, mild blur/noise, tilt, and perspective.
 
-## 安装方式
+## Four Strength Levels
 
-把仓库克隆到 Codex 的 skills 目录：
+- `natural-clean`: subtle, factual cleanup for ID, documentary, and strict repair work.
+- `visible-polish`: default for “处理一下” and “美化”; the improvement must be visible at 25-33% zoom.
+- `commercial-impact`: stronger subject emphasis, palette separation, texture, and cleanup for “明显一点”, food advertising, premium, or cinematic requests.
+- `impact-plus`: second-pass strong edit for “看不出区别”, “效果不好”, “人物不突出”, or “再明显一点”. Uses a base pass plus an impact pass.
 
-```bash
-git clone git@github.com:qzfcoder/photo-retouch-pro.git ~/.codex/skills/photo-retouch-pro
-```
+Visibility comes from selective hierarchy and local control, not indiscriminate saturation, sharpening, skin whitening, or blur.
 
-Windows 示例：
+For portraits, the Skill first selects one or two defining traits, such as eyes and expression, facial contour, hair, physique, gesture, or styling. It enhances those traits through local light, contrast, and texture instead of applying the same beauty treatment to the entire person. When a distant person is too small to read, it can deliver both the full composition and a tighter editorial crop.
+
+## Install
 
 ```powershell
 git clone git@github.com:qzfcoder/photo-retouch-pro.git C:\Users\<your-user>\.codex\skills\photo-retouch-pro
 ```
 
-安装后，新开一个 Codex task，使用 `$photo-retouch-pro` 触发。
+Start a new Codex task after installation so the Skill is discovered.
 
-## 使用方式
+## Usage
 
-基础调用：
-
-```text
-$photo-retouch-pro 帮我诊断这张照片，输出修图方案
-```
-
-只输出提示词：
+Diagnosis only:
 
 ```text
-$photo-retouch-pro 给这张图生成适合 PS 生成填充和 SD 局部重绘的中英双语 prompt
+$photo-retouch-pro 帮我诊断这张照片，输出专业修图方案
 ```
 
-带限制条件：
+Actual retouch with the default visible result:
 
 ```text
-$photo-retouch-pro 精修这张自拍，只祛除痘印和油光，不改脸型、不改五官、不换背景
+$photo-retouch-pro 直接处理这张旅行人像，使用 visible-polish，保留人物身份和景区文字
 ```
 
-纠错重制：
+Stronger portrait finish:
 
 ```text
-$photo-retouch-pro 上一轮修图把手臂画变形了，请重新输出保留身体结构的修图方案
+$photo-retouch-pro 这张人像做 commercial-impact，人物要更突出、肤色更干净、背景更有层次，不改脸型和身材
 ```
 
-## 输出内容
-
-Skill 会按固定结构输出：
-
-1. 图像诊断报告
-2. 选定修图模式
-3. 分区操作细则
-4. 全局锁定清单
-5. 中英双语正向 Prompt
-6. 固定负面 Prompt
-7. 风险预警与规避
-
-## 示例 1：健身房自拍
-
-输入：
+明显强化：
 
 ```text
-$photo-retouch-pro 这张健身房自拍帮我处理一下，保留手臂形状和身体比例
+$photo-retouch-pro 上一版看不出区别，按 impact-plus 重做，人物/主体必须在缩略图里明显突出，不改身份和场景事实
 ```
 
-预期方向：
-
-- 选定模式：`portrait-commercial-retouch`
-- 优化手臂偏橙肤色、衣物暗部、镜面反光和整体清晰度。
-- 锁定自拍姿势、手机遮脸状态、手臂肌肉结构、黑色穿搭和健身房构图。
-- 禁止液化增肌、瘦身、改手臂形状、重绘背景。
-
-示例正向 Prompt：
+Feature-aware portrait:
 
 ```text
-局部精细化健身人像修图，保持原图构图、透视、自拍姿势、身体比例、手臂肌肉结构和健身房环境不变，仅针对手臂肤色偏橙、衣物暗部、镜面反光和背景轻微杂乱进行克制优化，统一自然肤色，保留真实皮肤质感和原生肌肉光影，轻微提升清晰度与画面通透度，无畸变，无液化，无过度重绘。
+$photo-retouch-pro 强调这张人物的眼神和发丝层次；如果人物占比太小，同时输出保留环境版和紧凑裁切版
 ```
 
-## 示例 2：食物静物照
-
-输入：
+Commercial food finish:
 
 ```text
-$photo-retouch-pro 这张食物照片处理一下，让它更干净更有食欲，不改变菜品和摆盘
+$photo-retouch-pro 把这张食物图按 food-commercial + commercial-impact 处理，增强食欲、汁水光泽和食材层次，不改变食材与摆盘
 ```
 
-预期方向：
-
-- 选定模式：`scenery-retouch`
-- 轻微校正木桌偏暖色，增强沙拉、鱼肉、蔬菜和酱汁的色彩层次。
-- 收住餐具和饮品高光，轻微提高清晰度。
-- 保留菜品结构、餐盘位置、饮品、餐桌环境和原始构图。
-
-示例正向 Prompt：
+Correction after a weak result:
 
 ```text
-局部精细化食物静物修图，保持原图构图、餐盘位置、食材结构、饮品和餐桌环境不变，仅针对食材色彩层次、酱汁光泽、餐具高光和木桌偏暖色进行克制优化，提升食物新鲜感和画面通透度，保留真实摆盘与自然质感，无重绘，无新增食材，无构图裁切。
+$photo-retouch-pro 上一版变化太小，重新按 commercial-impact 处理；缩略图也要能看出主体、色彩和质感提升
 ```
 
-## 固定负面 Prompt
+Prompt-only workflow:
 
 ```text
-面部塑料感，五官扭曲，眼嘴歪斜，过度磨皮丢失皮肤纹理，肢体畸形扭曲，背景错乱，文字变形，整张图全局重绘，夸张瘦脸，网红整容脸，画面模糊失真，马赛克噪点，身份变化，年龄变化，服装款式变化，构图裁切变化。
+$photo-retouch-pro 为这张照片生成 Photoshop 或 SD 局部重绘的中英双语 Prompt
 ```
 
-## 设计原则
+## Behavior
 
-- 优先局部蒙版修图，不做整图重绘。
-- 优先保留原图身份、构图、比例、文字和场景事实。
-- 人像默认不改脸型、五官、发型和身体结构。
-- 食物默认不新增食材、不改变摆盘、不制造虚假质感。
-- 风光默认不替换天空、不改变建筑和地形结构。
+- “诊断 / 方案” returns a structured plan and optional tool-ready prompts.
+- “处理 / 精修 / 美化 / P图” requires an actual edited raster image when an editing tool is available.
+- Actual edits return a final image and a before/after comparison.
+- `visible-polish`, `commercial-impact`, and `impact-plus` must pass both full-size artifact inspection and thumbnail-level aesthetic inspection.
+
+## Quality Gate
+
+An edited result is accepted only when:
+
+- the intended subject becomes the first visual anchor;
+- at least three visible dimensions improve: hierarchy, color, light range, distraction control, or material texture;
+- skin and materials remain believable;
+- identity, limbs, text, logos, ingredients, products, and architecture remain intact;
+- no clipping, crushed shadows, halos, mask seams, repeated texture, or AI redraw artifacts are visible.
+
+## Repository
+
+[github.com/qzfcoder/photo-retouch-pro](https://github.com/qzfcoder/photo-retouch-pro)

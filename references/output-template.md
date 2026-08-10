@@ -1,43 +1,48 @@
 # Output Template
 
-Use this template for final retouch plans. Keep wording concise and operational.
+## Diagnosis-Only Request
 
-## 图像诊断报告
+### 图像诊断报告
 
 - 原图类型：
-- 主要问题：
-- 可优化区域：
-- 需要保留的原图特征：
+- 第一视觉焦点：
+- 当前审美问题：
+- 技术问题：
+- 必须保留：
 
-## 选定修图模式
+### 修图方向
 
-`mode-name`
+- 模式：
+- 强度：
+- 审美目标：
 
-选择原因：
+### 分区操作细则
 
-## 分区操作细则
+| 区域 | 操作 | 强度 | 预期视觉变化 | 保留约束 |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
-| 区域 | 操作 | 强度 | 保留约束 |
-| --- | --- | --- | --- |
-|  |  |  |  |
-
-## 全局锁定清单
+### 全局锁定清单
 
 - 
 
-## 中英双语正向 Prompt
+### 执行建议或中英 Prompt
 
-中文：
+仅在用户需要或对执行有帮助时提供。
 
-英文：
-
-## 固定负面 Prompt
-
-中文：
-
-英文：
-
-## 风险预警与规避
+### 风险与验收
 
 - 风险：
-- 规避：
+- 验收：在对应强度要求的缩略图尺寸检查主体层级、色彩、质感与结构完整性。
+
+## Actual Edit Request
+
+Deliver in this order:
+
+1. Final edited image.
+2. Before/after comparison.
+3. `模式 + 强度 + 审美目标` in one line.
+4. Three to five visible improvements.
+5. One short preservation or limitation note.
+
+Do not attach the full diagnosis unless requested.
